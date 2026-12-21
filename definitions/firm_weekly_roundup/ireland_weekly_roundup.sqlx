@@ -50,7 +50,7 @@ consult_comp AS (
   GROUP BY 1
 ),
 funded AS (
-  SELECT DATE_TRUNC(Retainer_Funded_Date, WEEK(SUNDAY)) AS week_starting, COUNT(*) AS funded_agreements
+  SELECT DATE_TRUNC(Retainer_Funded_Date, WEEK(SUNDAY)) AS week_starting, COUNT(DISTINCT Lead_Unique_ID) AS funded_agreements
   FROM `rc-datamart-report-082025.genesis_looker_crm_ctp_universal_table.ireland_crm_ctp_universal_table`
   WHERE Firm_Unique_ID = 'irelandandassociates-1021' AND Retainer_Funded_Date IS NOT NULL
   GROUP BY 1
